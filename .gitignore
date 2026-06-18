@@ -8,6 +8,21 @@
 # MCP config contains tokens — NEVER commit
 .mcp.json
 
+# Migration script has hardcoded service keys / PATs — NEVER commit
+scripts/migrate_supabase.py
+
+# Temp render artifacts (regenerable)
+.tmp_render/
+.tmp_render_python/
+.tmp_html_render/
+.tmp_validate/
+.tmp_show/
+.tmp_v/
+.tmp_verify/
+
+# Old Next.js project (superseded by msc-app — Vite)
+msc-catalogo/
+
 # Python
 __pycache__/
 *.py[cod]

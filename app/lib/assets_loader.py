@@ -128,6 +128,29 @@ def load_logo(variant="dark", target_h=None):
     return Image.new("RGBA", (10, 10), (0, 0, 0, 0))
 
 
+# v2 (visual spike T2.2): lettering pré-renderizado por palavra-chave
+LETTERING_ASSETS = {
+    "mães":   "lettering/maes-mes-das-maes.png",
+    "maes":   "lettering/maes-mes-das-maes.png",  # sem acento OK
+}
+
+
+def load_lettering(word, target_h=None):
+    """Carrega lettering pré-renderizado se existir asset pra palavra dada.
+    Retorna None se não tiver asset (caller cai pra render_3d_text)."""
+    key = word.strip().lower()
+    rel = LETTERING_ASSETS.get(key)
+    if not rel:
+        return None
+    path = BRAND_DIR / rel
+    if not path.exists():
+        return None
+    img = Image.open(path).convert("RGBA")
+    if target_h:
+        img = _resize_h(img, target_h)
+    return img
+
+
 def asset_status():
     return {
         "mascote":    find_asset("mascote"),
